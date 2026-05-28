@@ -191,6 +191,13 @@
           <p id="pot" class="sensor-value text-pink-300">--</p>
         </div>
 
+        <div class="card p-5 rounded text-center">
+          <h2>MQ2 - Gas</h2>
+          <input type="range" id="mq2Slider" min="0" max="5000" value="0">
+          <p>Valor simulado: <span id="mq2Value">0</span></p>
+          <button onclick="enviarMQ2()">Enviar valor</button>
+        </div>
+
         <div class="card p-5 sm:col-span-2 lg:col-span-3 xl:col-span-4">
           <p class="sensor-label">📟 Keypad + OLED</p>
           <p class="text-slate-300 mt-1">
@@ -343,6 +350,19 @@
     );
 
     const MAX_PUNTOS = 15;
+
+    const slider = document.getElementById('mq2Slider');
+    const spanValue = document.getElementById('mq2Value');
+
+    slider.addEventListener('input', () => {
+      spanValue.innerText = slider.value;
+    });
+
+    function enviarMQ2() {
+      const valor = slider.value;
+      enviar('casa/sensores/mq2', valor);  // Publica valor simulado de gas
+      console.log('Gas simulado enviado:', valor);
+    }
 
     const datos = {
       labels: [],
