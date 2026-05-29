@@ -185,28 +185,15 @@
           <p id="reed" class="sensor-value text-emerald-300">--</p>
         </div>
 
-        <div class="card p-5 sm:col-span-2 lg:col-span-3 xl:col-span-2">
-          <p class="sensor-label">🎛 Potenciómetro / GPIO36</p>
-          <p class="text-slate-300 mt-1">Nivel analógico</p>
-          <p id="pot" class="sensor-value text-pink-300">--</p>
-        </div>
 
         <div class="card p-5 rounded text-center">
           <h2>MQ2 - Gas</h2>
           <input type="range" id="mq2Slider" min="0" max="5000" value="0">
           <p>Valor simulado: <span id="mq2Value">0</span></p>
-          <button onclick="enviarMQ2()">Enviar valor</button>
+           <button class="bg-blue-700 px-4 py-2 rounded-lg font-bold" onclick="enviarMQ2()">Enviar valor</button>
         </div>
 
-        <div class="card p-5 sm:col-span-2 lg:col-span-3 xl:col-span-4">
-          <p class="sensor-label">📟 Keypad + OLED</p>
-          <p class="text-slate-300 mt-1">
-            El keypad y la pantalla OLED son componentes locales del circuito. No muestran lectura directa aquí,
-            a menos que tu ESP32 publique un tópico MQTT para ellos.
-          </p>
-          <p id="keypad" class="mt-2 text-sm text-slate-400">Última tecla: --</p>
-        </div>
-      </div>
+    
     </section>
 
     <!-- Gráficas -->
@@ -297,9 +284,8 @@
       </div>
 
       <div class="card p-5">
-        <h2 class="text-xl font-black mb-4">🎨 LED RGB</h2>
-        <p class="text-sm text-slate-400 mb-4">GPIO23 rojo, GPIO5 verde, GPIO4 azul</p>
-
+        <h2 class="text-xl font-black mb-4">🎨 LED</h2>
+      
         <div class="grid grid-cols-2 gap-2">
           <button class="bg-blue-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/led','on')">Encender</button>
           <button class="bg-slate-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/led','off')">Apagar</button>
