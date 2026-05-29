@@ -164,7 +164,7 @@
         <div class="card p-5">
           <p class="sensor-label">💡 LDR / GPIO34</p>
           <p class="text-slate-300 mt-1">Luz ambiente</p>
-          <p id="ldr" class="sensor-value text-yellow-300">--</p>
+          <p id="ldr" class="sensor-value text-yellow-300">-- %</p>
         </div>
 
         <div class="card p-5">
@@ -181,7 +181,7 @@
 
         <div class="card p-5">
           <p class="sensor-label">🚪 Switch / GPIO14</p>
-          <p class="text-slate-300 mt-1">Puerta/Ventana</p>
+          <p class="text-slate-300 mt-1">Puerta</p>
           <p id="reed" class="sensor-value text-emerald-300">--</p>
         </div>
 
@@ -284,7 +284,6 @@
           <div class="flex flex-wrap gap-2">
             <button class="bg-slate-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo1','0')">0°</button>
             <button class="bg-sky-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo1','90')">90°</button>
-            <button class="bg-emerald-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo1','180')">180°</button>
           </div>
         </div>
 
@@ -293,7 +292,6 @@
           <div class="flex flex-wrap gap-2">
             <button class="bg-slate-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo2','0')">0°</button>
             <button class="bg-sky-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo2','90')">90°</button>
-            <button class="bg-emerald-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/servo2','180')">180°</button>
           </div>
         </div>
       </div>
@@ -303,12 +301,8 @@
         <p class="text-sm text-slate-400 mb-4">GPIO23 rojo, GPIO5 verde, GPIO4 azul</p>
 
         <div class="grid grid-cols-2 gap-2">
-          <button class="bg-red-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','rojo')">Rojo</button>
-          <button class="bg-green-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','verde')">Verde</button>
-          <button class="bg-blue-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','azul')">Azul</button>
-          <button class="bg-yellow-600 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','amarillo')">Amarillo</button>
-          <button class="bg-purple-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','morado')">Morado</button>
-          <button class="bg-slate-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/rgb','off')">Apagar</button>
+          <button class="bg-blue-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/led','on')">Encender</button>
+          <button class="bg-slate-700 px-4 py-2 rounded-lg font-bold" onclick="enviar('casa/led','off')">Apagar</button>
         </div>
       </div>
 
@@ -580,7 +574,7 @@
         case "casa/sensores/ldr":
         case "casa/sensores/luz":
         case "casa/sensores/luminosidad":
-          mostrarValor("ldr", valor);
+          mostrarValor("ldr", valor + " %");
           agregarDato("ldr", valor);
           break;
 
